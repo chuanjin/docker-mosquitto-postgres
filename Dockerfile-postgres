@@ -1,2 +1,2 @@
-FROM postgres:alpine
-COPY init.sql /docker-entrypoint-initdb.d/ 
+FROM postgres:12-alpine
+COPY init.sql /docker-entrypoint-initdb.d/

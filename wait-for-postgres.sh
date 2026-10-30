@@ -5,12 +5,11 @@ set -e
 
 host="$1"
 shift
-cmd="$@"
 
-until psql -h "$host" -U "postgres" -c '\l'; do
+until PGPASSWORD="${POSTGRES_PASSWORD:-password}" psql -h "$host" -U "postgres" -c '\l' >/dev/null 2>&1; do
   >&2 echo "Postgres is unavailable - sleeping"
   sleep 2
 done
 
 >&2 echo "Postgres is up - executing command"
-exec $cmd
+exec "$@"

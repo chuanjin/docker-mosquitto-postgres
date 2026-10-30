@@ -1,6 +1,6 @@
 FROM alpine:3.11.3
 
-MAINTAINER Chuan Jin <chuan.jin.813@gmail.com>
+LABEL maintainer="Chuan Jin <chuan.jin.813@gmail.com>"
 
 EXPOSE 1883 
 EXPOSE 1884 
@@ -20,7 +20,7 @@ RUN buildDeps='git alpine-sdk openssl-dev libwebsockets-dev c-ares-dev util-linu
     chmod +x /wait-for-postgres.sh && \
     apk update && \
     apk add --no-cache $buildDeps libpq postgresql-client hiredis libwebsockets libuuid c-ares openssl curl ca-certificates && \
-    wget http://mosquitto.org/files/source/mosquitto-${MOSQUITTO_VERSION}.tar.gz && \
+    wget https://mosquitto.org/files/source/mosquitto-${MOSQUITTO_VERSION}.tar.gz && \
     tar xzfv mosquitto-${MOSQUITTO_VERSION}.tar.gz && \
     mv mosquitto-${MOSQUITTO_VERSION} mosquitto && \
     cd mosquitto && \

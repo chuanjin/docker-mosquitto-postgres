@@ -1,16 +1,17 @@
-version: '2'
 services:
   mqtt_db:
     build:
       context: .
       dockerfile: Dockerfile-postgres
     environment:
-      POSTGRES_HOST_AUTH_METHOD: trust
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: postgres
     ports:
-    - "5432:5432"
+      - "5432:5432"
     container_name: "postgres-mosq"
     networks:
-    - mosqnet
+      - mosqnet
 
   mosquitto:
     restart: always
@@ -19,17 +20,17 @@ services:
       dockerfile: Dockerfile-mosquitto
     container_name: "broker-mosq"
     volumes:
-    - ${PWD}/mqtt.conf:/etc/mosquitto/mosquitto.conf 
+      - ./mqtt.conf:/etc/mosquitto/mosquitto.conf:ro
     ports:
-    - "1883:1883"
-    - "1884:1884"
+      - "1883:1883"
+      - "1884:1884"
     networks:
-    - mosqnet
+      - mosqnet
     depends_on:
-    - mqtt_db
+      - mqtt_db
     labels:
-    - "local.example.description=Mosquitto v1.4.10 MQTT server"
-    command: ["./wait-for-postgres.sh", "mqtt_db", "mosquitto", "-c", "/etc/mosquitto/mosquitto.conf"]
+      - "local.example.description=Mosquitto v1.6.9 MQTT server"
+    command: ["/wait-for-postgres.sh", "mqtt_db", "mosquitto", "-c", "/etc/mosquitto/mosquitto.conf"]
 
 networks:
   mosqnet:
